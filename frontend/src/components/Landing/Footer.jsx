@@ -15,94 +15,91 @@ const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative z-10 bg-gradient-to-br from-slate-50 via-white to-slate-50 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900 border-t border-slate-200 dark:border-gray-700">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-600 via-pink-500 to-orange-500" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+    <footer className="relative z-10 bg-[#FCFBF8] dark:bg-[#141312] border-t border-[#E4DFD6] dark:border-[#2C2A27]">
+      <div className="max-w-7xl mx-auto px-6 py-14 lg:py-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12">
           {/* Brand */}
           <div className="space-y-4">
-           <Link to="/" className="flex items-center gap-2 group">
-              <div className="p-2 bg-gradient-to-br from-purple-100 to-purple-50 dark:from-slate-800 dark:to-slate-700 rounded-xl group-hover:shadow-lg transition-all duration-300">
-              <FileText className="w-6 h-6 text-purple-600 dark:text-purple-400" />
-                </div>
+            <Link to="/" className="flex items-center gap-3 group w-fit">
+              <div className="w-9 h-9 rounded-xl bg-emerald-700 dark:bg-emerald-600 text-white flex items-center justify-center">
+                <FileText className="w-4.5 h-4.5" />
+              </div>
+              <span className="font-display text-xl font-semibold text-zinc-900 dark:text-[#F4F1EA]">
+                AllInOneConverter
+              </span>
+            </Link>
 
-                <span className="text-2xl font-bold bg-gradient-to-r from-slate-900 via-slate-700 to-slate-600 dark:from-white dark:via-slate-200 dark:to-purple-300 bg-clip-text text-transparent">
-                 AllInOneConverter
-                  </span>
-                  </Link>
-
-            <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
-              All-in-one toolkit for PDF, image and document conversion.
-              Fast, secure, privacy-focused and completely free to use.
+            <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed max-w-sm">
+              All-in-one studio for PDF, image, and document transformations.
+              Fast, private, local-first, and free to use.
             </p>
 
-            <div className="flex gap-3 pt-2">
+            <div className="flex gap-2.5 pt-1">
               <a
                 href="https://www.linkedin.com/in/rohit-chowdhury-7a965a191/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-slate-100 hover:bg-purple-100 rounded-lg transition-all"
+                aria-label="LinkedIn"
+                className="p-2.5 rounded-xl bg-[#F2EFE8] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] text-stone-600 dark:text-stone-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
               >
-                <Linkedin className="w-4 h-4 text-slate-600 hover:text-purple-600" />
+                <Linkedin className="w-4 h-4" />
               </a>
 
               <a
                 href="mailto:rohita3648@gmail.com"
-                className="p-2 bg-slate-100 hover:bg-purple-100 rounded-lg transition-all"
+                aria-label="Email"
+                className="p-2.5 rounded-xl bg-[#F2EFE8] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] text-stone-600 dark:text-stone-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
               >
-                <Mail className="w-4 h-4 text-slate-600 hover:text-purple-600" />
+                <Mail className="w-4 h-4" />
               </a>
 
               <a
                 href="https://github.com/rohitchowdhury19"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2 bg-slate-100 hover:bg-purple-100 rounded-lg transition-all"
+                aria-label="GitHub"
+                className="p-2.5 rounded-xl bg-[#F2EFE8] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] text-stone-600 dark:text-stone-300 hover:border-emerald-600 hover:text-emerald-700 dark:hover:text-emerald-400 transition-colors"
               >
-                <Github className="w-4 h-4 text-slate-600 hover:text-purple-600" />
+                <Github className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           {/* Quick Links */}
           <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-4 text-lg">
+            <h3 className="font-mono text-xs uppercase tracking-[0.14em] font-semibold text-stone-500 dark:text-stone-400 mb-4">
               Quick Links
             </h3>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               <li>
                 <Link
                   to="/"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   Home
                 </Link>
               </li>
-
               <li>
                 <Link
                   to="/about"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   About Us
                 </Link>
               </li>
-
               <li>
                 <a
                   href="/#tools"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
-                  How it Works
+                  Toolkit Index
                 </a>
               </li>
-
               <li>
                 <a
                   href="/#feature"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   Features
                 </a>
@@ -112,42 +109,39 @@ const Footer = () => {
 
           {/* Legal */}
           <div>
-            <h3 className="font-semibold text-slate-900 dark:text-white mb-4 text-lg">
-              Legal
+            <h3 className="font-mono text-xs uppercase tracking-[0.14em] font-semibold text-stone-500 dark:text-stone-400 mb-4">
+              Legal & Compliance
             </h3>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               <li>
                 <Link
                   to="/privacy"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   Privacy Policy
                 </Link>
               </li>
-
               <li>
                 <Link
                   to="/terms"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   Terms of Service
                 </Link>
               </li>
-
               <li>
                 <Link
                   to="/cookies"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   Cookie Policy
                 </Link>
               </li>
-
               <li>
                 <Link
                   to="/gdpr"
-                  className="text-slate-500 hover:text-purple-600 text-sm"
+                  className="text-stone-600 dark:text-stone-300 hover:text-emerald-700 dark:hover:text-emerald-400 text-sm transition-colors"
                 >
                   GDPR Compliance
                 </Link>
@@ -156,30 +150,28 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-700">
+        <div className="mt-12 pt-7 border-t border-[#E4DFD6] dark:border-[#2C2A27]">
           <div className="flex flex-col lg:flex-row justify-between items-center gap-4">
-            <div className="flex flex-wrap items-center gap-3 text-xs">
-              <div className="flex items-center gap-1 text-slate-500">
-                <Lock className="w-3.5 h-3.5 text-green-600" />
+            <div className="flex flex-wrap items-center gap-4 text-xs font-mono text-stone-500 dark:text-stone-400">
+              <div className="flex items-center gap-1.5">
+                <Lock className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
                 Zero Storage
               </div>
-
-              <div className="flex items-center gap-1 text-slate-500">
-                <Shield className="w-3.5 h-3.5 text-blue-600" />
-                SSL Encrypted
+              <div className="flex items-center gap-1.5">
+                <Shield className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
+                Local-First
               </div>
-
-              <div className="flex items-center gap-1 text-slate-500">
-                <Globe className="w-3.5 h-3.5 text-purple-600" />
+              <div className="flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-stone-600 dark:text-stone-300" />
                 100% Free
               </div>
             </div>
 
-            <div className="flex items-center gap-2 text-sm text-slate-500">
+            <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
               <span>© {currentYear} AllInOneConverter</span>
               <span className="hidden sm:inline">•</span>
               <span className="flex items-center gap-1">
-                Made with <Heart className="w-3.5 h-3.5 text-red-500" />
+                Made with <Heart className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 for the dev community
               </span>
             </div>

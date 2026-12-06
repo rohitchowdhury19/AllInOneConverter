@@ -1,29 +1,24 @@
 import React from "react";
 
-const FeatureCard = ({ icon, title, description, gradient, index }) => (
-  <div
-    className="group relative p-8 rounded-2xl bg-white dark:bg-slate-900/40 shadow-[0_2px_12px_rgba(0,0,0,0.01)] border border-slate-200/85 dark:border-slate-800/80 backdrop-blur-md transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:shadow-blue-500/5 hover:border-blue-500/35 dark:hover:border-blue-500/35 animate-fade-in-up"
-    style={{ animationDelay: `${800 + index * 100}ms` }}
-  >
-    {/* Subtle gradient hover glow overlay */}
-    <div
-      className="absolute inset-0 rounded-2xl bg-gradient-to-br opacity-0 group-hover:opacity-10 transition-opacity duration-500 -z-10"
-      style={{
-        background: `linear-gradient(135deg, ${gradient?.split(" ")?.[1] || "rgba(59,130,246,0.1)"}, transparent)`,
-      }}
-    />
-
-    {/* Icon Container */}
-    <div
-      className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${gradient} p-[1px] mb-6 shadow-xs group-hover:scale-105 transition-transform duration-300`}
-    >
-      <div className="w-full h-full rounded-2xl bg-white dark:bg-slate-950 flex items-center justify-center">
+const FeatureCard = ({ code, icon, title, description, accentClass }) => (
+  <div className="group relative p-7 rounded-2xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] transition-all duration-300 hover:-translate-y-1 hover:border-stone-400 dark:hover:border-stone-600 shadow-[0_2px_12px_rgba(24,24,27,0.02)] hover:shadow-[0_12px_30px_rgba(24,24,27,0.06)]">
+    <div className="flex items-center justify-between mb-6">
+      <div
+        className={`w-11 h-11 rounded-xl border flex items-center justify-center transition-transform duration-300 group-hover:scale-105 ${accentClass}`}
+      >
         {icon}
       </div>
+      <span className="font-mono text-xs text-stone-400 dark:text-stone-500 font-medium">
+        {code}
+      </span>
     </div>
 
-    <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100 mb-3">{title}</h3>
-    <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-medium">{description}</p>
+    <h3 className="font-display text-xl font-semibold text-zinc-900 dark:text-[#F4F1EA] mb-2.5">
+      {title}
+    </h3>
+    <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">
+      {description}
+    </p>
   </div>
 );
 

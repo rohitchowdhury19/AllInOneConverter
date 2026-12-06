@@ -83,9 +83,9 @@ const handleBeforeSubmit = (setStatusMessage, setStatusType) => {
   const extraFields = ({ file }) => {
     if (!file) return null;
     return (
-      <div className="w-full max-w-[500px] mb-8 p-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/80 rounded-2xl shadow-sm text-left">
-        <div className="flex items-center gap-2 mb-4 text-sm font-bold text-slate-700 dark:text-slate-300">
-          <ImageIcon className="w-4 h-4 text-blue-650 dark:text-blue-500" />
+      <div className="w-full max-w-[520px] mb-8 p-5 sm:p-6 bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-2xl text-left">
+        <div className="flex items-center gap-2 mb-4 text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA]">
+          <ImageIcon className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           Resize Presets
         </div>
 
@@ -101,27 +101,27 @@ const handleBeforeSubmit = (setStatusMessage, setStatusType) => {
                 key={preset.name}
                 type="button"
                 onClick={() => applyPreset(preset.width, preset.height)}
-                className={`flex flex-col items-center gap-1 p-3 rounded-xl text-xs font-bold transition-all border cursor-pointer ${
+                className={`flex flex-col items-center gap-1 p-3 rounded-xl text-xs font-semibold transition-all border cursor-pointer ${
                   isActive
-                    ? "bg-blue-50/50 border-blue-200 text-blue-600 dark:bg-blue-950/20 dark:border-blue-900/30 dark:text-blue-400"
-                    : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-400 hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-500 dark:hover:text-blue-450"
+                    ? "bg-emerald-50/70 border-emerald-600 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-500 dark:text-emerald-300"
+                    : "bg-[#FCFBF8] dark:bg-[#191816] border-[#E4DFD6] dark:border-[#2C2A27] text-stone-600 dark:text-stone-400 hover:border-emerald-600/60 hover:text-emerald-700 dark:hover:text-emerald-400"
                 }`}
               >
                 <span>{preset.name}</span>
-                <span className="text-[10px] opacity-80">{preset.width} x {preset.height}</span>
+                <span className="font-mono text-[10px] opacity-80">{preset.width} x {preset.height}</span>
               </button>
             );
           })}
         </div>
 
-        <div className="mb-6">
-          <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+        <div className="mb-5">
+          <label className="block font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-2">
             Resize Unit
           </label>
           <select
             value={unit}
             onChange={(e) => setUnit(e.target.value)}
-            className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-slate-800 dark:text-slate-100 text-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 cursor-pointer font-medium"
+            className="w-full rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] px-4 py-2.5 text-zinc-900 dark:text-[#F4F1EA] text-sm outline-none transition-all focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 cursor-pointer font-medium"
           >
             <option value="px">Pixels (px)</option>
             <option value="mm">Millimeters (mm)</option>
@@ -129,18 +129,18 @@ const handleBeforeSubmit = (setStatusMessage, setStatusType) => {
           </select>
         </div>
 
-        <label className="flex items-center gap-3 mb-6 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950/40 px-4 py-3 cursor-pointer hover:border-blue-500 dark:hover:border-blue-400 transition-colors">
+        <label className="flex items-center gap-3 mb-5 rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#FCFBF8] dark:bg-[#191816] px-4 py-3 cursor-pointer hover:border-emerald-600/60 transition-colors">
           <input
             type="checkbox"
             checked={maintainAspectRatio}
             onChange={(e) => setMaintainAspectRatio(e.target.checked)}
-            className="h-4 w-4 rounded border-slate-300 dark:border-slate-800 text-blue-600 dark:text-blue-500 focus:ring-blue-500"
+            className="h-4 w-4 rounded border-[#D6CFC3] dark:border-[#34312D] accent-emerald-700 dark:accent-emerald-500"
           />
           <div>
-            <span className="block text-sm font-bold text-slate-700 dark:text-slate-300">
+            <span className="block text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA]">
               Keep aspect ratio
             </span>
-            <span className="block text-xs text-slate-450 dark:text-slate-500">
+            <span className="block text-xs text-stone-500 dark:text-stone-400">
               Height will be auto-calculated from the width in {unit}.
             </span>
           </div>
@@ -148,20 +148,20 @@ const handleBeforeSubmit = (setStatusMessage, setStatusType) => {
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <label className="text-left">
-            <span className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+            <span className="block font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-2">
               Width ({unit})
             </span>
             <input
               type="number"
               value={dimensions.width}
               onChange={(e) => handleDimensionChange("width", e.target.value)}
-              className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-slate-800 dark:text-slate-100 text-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-medium"
+              className="w-full rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] px-4 py-2.5 text-zinc-900 dark:text-[#F4F1EA] text-sm outline-none transition-all focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 font-medium"
             />
           </label>
 
           {!maintainAspectRatio && (
             <label className="text-left">
-              <span className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+              <span className="block font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider mb-2">
                 Height ({unit})
               </span>
               <input
@@ -170,7 +170,7 @@ const handleBeforeSubmit = (setStatusMessage, setStatusType) => {
                 onChange={(e) =>
                   handleDimensionChange("height", e.target.value)
                 }
-                className="w-full rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 px-4 py-2.5 text-slate-800 dark:text-slate-100 text-sm outline-none transition-all focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 font-medium"
+                className="w-full rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] px-4 py-2.5 text-zinc-900 dark:text-[#F4F1EA] text-sm outline-none transition-all focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 font-medium"
               />
             </label>
           )}

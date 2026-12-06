@@ -115,24 +115,23 @@ function PdfSplit() {
   const extraFields = ({ file }) => {
     if (!file) return null;
     return (
-      <div className="w-full space-y-4 mb-8 text-left bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
-        <p className="text-sm font-bold text-slate-700 dark:text-slate-350 flex items-center gap-2">
-          <svg className="w-4 h-4 text-blue-600 dark:text-blue-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <div className="w-full space-y-4 mb-8 text-left bg-[#F7F5F0] dark:bg-[#141312] p-5 sm:p-6 rounded-2xl border border-[#E4DFD6] dark:border-[#2C2A27]">
+        <p className="text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA] flex items-center gap-2">
+          <svg className="w-4 h-4 text-emerald-700 dark:text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <polyline points="9 11 12 14 22 4" />
             <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
           </svg>
           Select Page Range
           {totalPages !== null && (
-            <span className="ml-auto text-xs font-bold text-slate-500 dark:text-slate-400 bg-slate-200/60 dark:bg-slate-800 px-2.5 py-0.5 rounded-full">
+            <span className="ml-auto font-mono text-xs font-semibold text-stone-600 dark:text-stone-400 bg-[#EFEBE3] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] px-2.5 py-0.5 rounded-md">
               1 – {totalPages}
             </span>
           )}
         </p>
 
         <div className="grid grid-cols-2 gap-4">
-          {/* Start Page */}
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
               Start Page
             </span>
             <input
@@ -156,13 +155,12 @@ function PdfSplit() {
                 setStartPage(String(clamped));
                 if (clamped > parseInt(endPage, 10)) setEndPage(String(clamped));
               }}
-              className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] text-zinc-900 dark:text-[#F4F1EA] text-sm font-medium focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
             />
           </label>
 
-          {/* End Page */}
           <label className="flex flex-col gap-1.5">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <span className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
               End Page
             </span>
             <input
@@ -180,16 +178,15 @@ function PdfSplit() {
                 );
                 setEndPage(String(clamped));
               }}
-              className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+              className="w-full px-4 py-2.5 rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] text-zinc-900 dark:text-[#F4F1EA] text-sm font-medium focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
             />
           </label>
         </div>
 
-        {/* Summary pill */}
         {startPage && endPage && parseInt(startPage) <= parseInt(endPage) && (
-          <p className="mt-3 text-xs text-blue-605 dark:text-blue-400 font-bold">
-            ✦ Will extract{" "}
-            <span className="font-extrabold underline decoration-blue-500/30">
+          <p className="mt-2 font-mono text-xs text-emerald-700 dark:text-emerald-400 font-semibold">
+            Will extract{" "}
+            <span className="underline decoration-emerald-500/40">
               {Math.max(0, parseInt(endPage, 10) - parseInt(startPage, 10) + 1)}
             </span>{" "}
             page

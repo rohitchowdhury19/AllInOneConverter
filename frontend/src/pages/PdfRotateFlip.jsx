@@ -86,121 +86,148 @@ export default function PdfRotateFlip() {
   const scopeLabel = scope === "all" ? "All" : "Selected";
 
   return (
-    <div className="min-h-screen w-full flex flex-col items-center justify-start p-8">
-      <div className="w-full max-w-2xl">
+    <div className="w-full max-w-[680px] mx-auto p-6 sm:p-10 text-center flex flex-col justify-center items-center bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-2xl shadow-[0_12px_36px_rgba(24,24,27,0.05)]">
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2EFE8] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] mb-4">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+        <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-stone-600 dark:text-stone-400">
+          Studio Workspace
+        </span>
+      </div>
 
-        <h1 className="text-3xl font-bold text-gray-800 mb-2">PDF Rotate & Flip</h1>
-        <p className="text-gray-500 mb-8 text-sm">
-          Rotate or flip all pages, or only selected pages (e.g. 1,3,7 or 1-10).
-          Processing is done in memory — nothing is stored on the server.
-        </p>
+      <h1 className="font-display text-3xl sm:text-4xl font-semibold text-zinc-900 dark:text-[#F4F1EA] mb-2.5 tracking-tight">
+        PDF Rotate &amp; Flip
+      </h1>
+      <p className="text-stone-600 dark:text-stone-400 mb-8 text-sm max-w-md mx-auto leading-relaxed">
+        Rotate or flip all pages, or only selected pages (e.g. 1,3,7 or 1-10).
+        Processing runs in memory — nothing is stored on the server.
+      </p>
 
-        <div
-          onDrop={handleDrop}
-          onDragOver={(e) => e.preventDefault()}
-          onClick={() => inputRef.current.click()}
-          className="w-full border-2 border-dashed border-blue-300 rounded-xl p-10 flex flex-col items-center justify-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-all mb-6"
-        >
-          <input
-            ref={inputRef}
-            type="file"
-            accept="application/pdf"
-            className="hidden"
-            onChange={(e) => pickFile(e.target.files[0])}
-          />
-          {file ? (
-            <p className="text-gray-700 font-medium">
-              📄 {file.name}{" "}
-              {typeof totalPages === "number" && (
-                <span className="text-gray-500 text-sm">
-                  ({totalPages} page{totalPages !== 1 ? "s" : ""})
-                </span>
-              )}
-              <span className="text-blue-400 text-sm ml-2">click to change</span>
+      <div
+        onDrop={handleDrop}
+        onDragOver={(e) => e.preventDefault()}
+        onClick={() => inputRef.current.click()}
+        className="w-full border-2 border-dashed border-[#D6CFC3] dark:border-[#34312D] bg-[#F7F5F0]/75 dark:bg-[#141312] rounded-2xl p-9 flex flex-col items-center justify-center cursor-pointer hover:border-emerald-600/70 dark:hover:border-emerald-500/70 hover:bg-[#F2EFE8]/80 dark:hover:bg-[#1D1B18] transition-all mb-6"
+      >
+        <input
+          ref={inputRef}
+          type="file"
+          accept="application/pdf"
+          className="hidden"
+          onChange={(e) => pickFile(e.target.files[0])}
+        />
+        {file ? (
+          <p className="text-zinc-900 dark:text-[#F4F1EA] font-semibold text-sm sm:text-base">
+            {file.name}{" "}
+            {typeof totalPages === "number" && (
+              <span className="font-mono text-stone-500 dark:text-stone-400 text-xs">
+                ({totalPages} page{totalPages !== 1 ? "s" : ""})
+              </span>
+            )}
+            <span className="text-emerald-700 dark:text-emerald-400 text-xs font-mono uppercase tracking-wider ml-2">
+              change
+            </span>
+          </p>
+        ) : (
+          <>
+            <p className="font-display text-lg text-zinc-900 dark:text-[#F4F1EA] font-semibold">
+              Click or drag &amp; drop a PDF here
             </p>
-          ) : (
-            <>
-              <p className="text-gray-500 font-medium">Click or drag & drop a PDF here</p>
-              <p className="text-gray-400 text-sm mt-1">PDF only</p>
-            </>
+            <p className="font-mono text-xs text-stone-500 dark:text-stone-400 mt-1.5">
+              PDF documents only
+            </p>
+          </>
+        )}
+      </div>
+
+      {file && (
+        <div className="w-full mb-6 p-4 rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F7F5F0] dark:bg-[#141312] text-left">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span className="text-xs font-mono uppercase tracking-wider font-semibold text-stone-600 dark:text-stone-400">
+              Apply action to:
+            </span>
+            <div className="flex rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setScope("all")}
+                className={`px-3.5 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
+                  scope === "all"
+                    ? "bg-emerald-700 dark:bg-emerald-600 text-white"
+                    : "bg-[#FCFBF8] dark:bg-[#191816] text-stone-600 dark:text-stone-300"
+                }`}
+              >
+                All pages
+              </button>
+              <button
+                type="button"
+                onClick={() => setScope("selection")}
+                className={`px-3.5 py-1.5 text-xs font-semibold cursor-pointer transition-colors ${
+                  scope === "selection"
+                    ? "bg-emerald-700 dark:bg-emerald-600 text-white"
+                    : "bg-[#FCFBF8] dark:bg-[#191816] text-stone-600 dark:text-stone-300"
+                }`}
+              >
+                Selected pages
+              </button>
+            </div>
+          </div>
+
+          {scope === "selection" && (
+            <input
+              type="text"
+              value={pages}
+              onChange={(e) => setPages(e.target.value)}
+              placeholder="e.g. 1,3,7 or 1-10 or 1-3,7,10-12"
+              className="w-full rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#FCFBF8] dark:bg-[#191816] px-3.5 py-2.5 text-sm text-zinc-900 dark:text-[#F4F1EA] focus:outline-none focus:border-emerald-600"
+            />
           )}
         </div>
+      )}
 
-        {file && (
-          <div className="mb-6 p-4 rounded-xl border border-blue-200 bg-blue-50">
-            <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="text-sm font-medium text-gray-700">Apply action to:</span>
-              <div className="flex rounded-lg border border-blue-200 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setScope("all")}
-                  className={`px-3 py-1.5 text-sm ${scope === "all" ? "bg-blue-600 text-white" : "bg-white text-blue-700"}`}
-                >
-                  All pages
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setScope("selection")}
-                  className={`px-3 py-1.5 text-sm ${scope === "selection" ? "bg-blue-600 text-white" : "bg-white text-blue-700"}`}
-                >
-                  Selected pages
-                </button>
-              </div>
-            </div>
-
-            {scope === "selection" && (
-              <input
-                type="text"
-                value={pages}
-                onChange={(e) => setPages(e.target.value)}
-                placeholder="e.g. 1,3,7 or 1-10 or 1-3,7,10-12"
-                className="w-full rounded-lg border border-blue-200 px-3 py-2 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-300"
-              />
-            )}
-          </div>
-        )}
-
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-          {ACTIONS.map(({ id, label, icon }) => (
-            <button
-              key={id}
-              onClick={() => transform(id)}
-              disabled={!file || loading}
-              className={`flex flex-col items-center justify-center gap-1 p-4 rounded-xl border text-sm font-medium transition-all
-                ${file && !loading
-                  ? "border-blue-300 text-blue-600 hover:bg-blue-600 hover:text-white hover:shadow-md cursor-pointer"
-                  : "border-gray-200 text-gray-300 cursor-not-allowed"
-                }`}
-            >
-              <span className="text-2xl">{icon}</span>
+      <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        {ACTIONS.map(({ id, label, icon }) => (
+          <button
+            key={id}
+            onClick={() => transform(id)}
+            disabled={!file || loading}
+            className={`flex flex-col items-center justify-center gap-1.5 p-4 rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
+              file && !loading
+                ? "border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F7F5F0] dark:bg-[#141312] text-zinc-900 dark:text-[#F4F1EA] hover:bg-emerald-700 hover:border-emerald-700 hover:text-white dark:hover:bg-emerald-600 cursor-pointer"
+                : "border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F2EFE8]/60 dark:bg-[#141312]/50 text-stone-400 dark:text-stone-600 cursor-not-allowed"
+            }`}
+          >
+            <span className="text-xl">{icon}</span>
+            <span>
               {label} ({scopeLabel})
-            </button>
-          ))}
-        </div>
-
-        {loading && (
-          <p className="text-blue-500 text-sm mb-4 animate-pulse">Processing…</p>
-        )}
-        {error && (
-          <p className="text-red-500 text-sm mb-4">Error: {error}</p>
-        )}
-
-        {resultUrl && (
-          <div className="flex flex-col items-center">
-            <div className="w-full rounded-xl border border-gray-200 p-6 bg-gray-50 text-center text-gray-600 text-sm mb-4">
-              PDF transformation complete. Download your file below.
-            </div>
-            <a
-              href={resultUrl}
-              download={`${file.name.replace(/\.pdf$/i, "")}_transformed.pdf`}
-              className="px-6 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
-            >
-              ⬇ Download PDF
-            </a>
-          </div>
-        )}
-
+            </span>
+          </button>
+        ))}
       </div>
+
+      {loading && (
+        <p className="font-mono text-xs text-emerald-700 dark:text-emerald-400 mb-4 animate-pulse">
+          Processing…
+        </p>
+      )}
+      {error && (
+        <p className="text-rose-600 dark:text-rose-400 text-sm font-medium mb-4">
+          Error: {error}
+        </p>
+      )}
+
+      {resultUrl && (
+        <div className="w-full flex flex-col items-center">
+          <div className="w-full rounded-xl border border-emerald-200 dark:border-emerald-800/60 p-4 bg-emerald-50/70 dark:bg-emerald-950/30 text-center text-emerald-900 dark:text-emerald-300 text-sm font-medium mb-4">
+            PDF transformation complete. Download your file below.
+          </div>
+          <a
+            href={resultUrl}
+            download={`${file.name.replace(/\.pdf$/i, "")}_transformed.pdf`}
+            className="px-6 py-3 bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-semibold rounded-xl transition-colors"
+          >
+            Download PDF
+          </a>
+        </div>
+      )}
     </div>
   );
 }

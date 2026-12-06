@@ -99,16 +99,15 @@ function PdfProtect() {
   const extraFields = ({ file }) => {
     if (!file) return null;
     return (
-      <div className="w-full mb-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm text-left animate-in fade-in slide-in-from-top-4 duration-300">
-        <p className="text-sm font-bold text-slate-850 dark:text-slate-200 mb-4 flex items-center gap-2">
-          <Lock className="w-4.5 h-4.5 text-blue-500 dark:text-blue-400" />
+      <div className="w-full mb-6 bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-2xl p-5 sm:p-6 text-left">
+        <p className="text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA] mb-4 flex items-center gap-2">
+          <Lock className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
           Encryption Options
         </p>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          {/* Password Field */}
           <label className="flex flex-col gap-1.5 relative">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-455 uppercase tracking-wider">
+            <span className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
               Choose Password
             </span>
             <div className="relative">
@@ -117,21 +116,20 @@ function PdfProtect() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter password"
-                className="w-full px-4 py-2.5 pr-10 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                className="w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] text-zinc-900 dark:text-[#F4F1EA] text-sm font-medium focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-250 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 cursor-pointer"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
           </label>
 
-          {/* Confirm Password Field */}
           <label className="flex flex-col gap-1.5 relative">
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-455 uppercase tracking-wider">
+            <span className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
               Confirm Password
             </span>
             <div className="relative">
@@ -140,12 +138,12 @@ function PdfProtect() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="Re-type password"
-                className="w-full px-4 py-2.5 pr-10 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-100 text-sm font-medium focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15 transition-all"
+                className="w-full px-4 py-2.5 pr-10 rounded-xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] text-zinc-900 dark:text-[#F4F1EA] text-sm font-medium focus:outline-none focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 transition-all"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-250 cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600 dark:hover:text-stone-200 cursor-pointer"
               >
                 {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
@@ -153,11 +151,10 @@ function PdfProtect() {
           </label>
         </div>
 
-        {/* Warning Box */}
-        <div className="flex gap-2.5 items-start bg-amber-50 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900/30 rounded-xl p-4 text-amber-800 dark:text-amber-350 text-xs font-medium">
-          <AlertTriangle className="w-4.5 h-4.5 text-amber-500 shrink-0 mt-0.5" />
+        <div className="flex gap-2.5 items-start bg-amber-50 dark:bg-amber-950/25 border border-amber-200 dark:border-amber-800/50 rounded-xl p-3.5 text-amber-900 dark:text-amber-300 text-xs font-medium">
+          <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
           <div>
-            <span className="font-bold text-amber-900 dark:text-amber-250">Important security warning:</span> We do not store your password and cannot recover it. Make sure to keep it in a safe place.
+            <span className="font-semibold">Important security warning:</span> We do not store your password and cannot recover it. Make sure to keep it in a safe place.
           </div>
         </div>
       </div>

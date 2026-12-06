@@ -943,39 +943,36 @@ const toolAnimations = {
   ),
 };
 
-const ToolCard = ({ tool, index }) => (
+const ToolCard = ({ tool }) => (
   <Link
     to={tool.path}
-    className="group relative p-4 md:p-8 rounded-2xl bg-white dark:bg-gray-800 shadow-sm border border-slate-200 dark:border-gray-700 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl hover:border-slate-300 animate-fade-in-up flex flex-col h-full min-h-50 md:min-h-60"
-    style={{ animationDelay: `${1000 + index * 100}ms` }}
+    className="group relative p-6 rounded-2xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-600/50 dark:hover:border-emerald-500/50 hover:shadow-[0_14px_32px_rgba(24,24,27,0.06)] dark:hover:shadow-[0_14px_32px_rgba(0,0,0,0.4)] flex flex-col h-full min-h-[230px]"
   >
-    <div
-      className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tool.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10`}
-    />
-    <div className="w-full h-20 flex items-center justify-center mb-6 relative">
+    {/* Top Meta Row */}
+    <div className="flex items-center justify-between mb-4">
+      <span className="font-mono text-[10px] uppercase tracking-[0.1em] px-2.5 py-1 rounded-md bg-[#F2EFE8] dark:bg-[#22201D] text-stone-600 dark:text-stone-400 border border-[#E4DFD6] dark:border-[#2C2A27]">
+        {tool.category.replace(" Tools", "")}
+      </span>
+      <ArrowRight className="w-4 h-4 text-stone-400 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 group-hover:translate-x-0.5 transition-all duration-200" />
+    </div>
+
+    {/* Visual Scene Stage */}
+    <div className="w-full h-20 rounded-xl bg-[#F7F5F0] dark:bg-[#141312] border border-[#EAE5DC] dark:border-[#262421] flex items-center justify-center mb-5 relative overflow-hidden">
       {toolAnimations[tool.id] ?? (
-        <div
-          className={`w-14 h-14 rounded-xl bg-linear-to-br ${tool.iconGradient} p-px tc-icon-float`}
-        >
-          <div className="w-full h-full rounded-xl bg-white flex items-center justify-center">
-            {React.cloneElement(tool.icon, {
-              className: "w-7 h-7 text-slate-800",
-            })}
-          </div>
+        <div className="w-11 h-11 rounded-xl bg-white dark:bg-[#1F1D1B] border border-[#E4DFD6] dark:border-[#2C2A27] flex items-center justify-center shadow-2xs tc-icon-float">
+          {React.cloneElement(tool.icon, {
+            className: "w-5 h-5 text-emerald-700 dark:text-emerald-400",
+          })}
         </div>
       )}
     </div>
 
-    <h3 className="text-base md:text-xl leading-tight font-bold text-slate-900 dark:text-white mb-1 md:mb-3 text-center md:text-left max-w-30 mx-auto md:mx-0 line-clamp-2 group-hover:text-transparent group-hover:bg-linear-to-r group-hover:from-slate-900 group-hover:to-blue-700 group-hover:bg-clip-text transition-all duration-300">
+    <h3 className="font-display text-lg font-semibold leading-snug text-zinc-900 dark:text-[#F4F1EA] mb-1.5 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 transition-colors">
       {tool.name}
     </h3>
-    <p className="text-slate-600 dark:text-slate-400 text-xs md:text-sm leading-relaxed flex-1 text-center md:text-left">
+    <p className="text-stone-600 dark:text-stone-400 text-xs sm:text-sm leading-relaxed flex-1">
       {tool.description}
     </p>
-
-    <div className="absolute bottom-8 right-8 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
-      <ArrowRight className="w-6 h-6 text-blue-600" />
-    </div>
   </Link>
 );
 

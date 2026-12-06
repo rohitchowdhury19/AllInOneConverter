@@ -18,18 +18,20 @@ function ImageUpscale() {
   const extraFields = ({ file }) => {
     if (!file) return null;
     return (
-      <div className="w-full mt-6 text-left mb-6">
-        <label className="block text-sm font-medium text-gray-700 mb-2">Upscale Factor</label>
-        <div className="flex gap-4">
+      <div className="w-full mt-2 text-left mb-6 p-5 rounded-2xl bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27]">
+        <label className="block font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-3">
+          Upscale Factor
+        </label>
+        <div className="flex gap-3">
           {[2, 3, 4].map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => setScaleFactor(s)}
-              className={`px-4 py-2 rounded-lg border transition-all cursor-pointer ${
+              className={`flex-1 py-2.5 rounded-xl border text-sm font-semibold transition-all cursor-pointer ${
                 scaleFactor === s
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-white text-gray-700 border-gray-300 hover:border-blue-400"
+                  ? "bg-emerald-700 dark:bg-emerald-600 text-white border-emerald-700 dark:border-emerald-600"
+                  : "bg-[#FCFBF8] dark:bg-[#191816] text-stone-700 dark:text-stone-300 border-[#E4DFD6] dark:border-[#2C2A27] hover:border-emerald-600"
               }`}
             >
               {s}x

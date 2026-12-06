@@ -1,6 +1,4 @@
-import React from "react";
-import { lazy, Suspense } from "react";
-
+import React, { lazy, Suspense } from "react";
 import Navbar from "../components/Landing/Navbar";
 import HeroSection from "../components/Landing/HeroSection";
 
@@ -22,36 +20,29 @@ const Footer = lazy(() =>
 
 const LandingPage = () => {
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 font-sans selection:bg-blue-100 selection:text-blue-900 dark:selection:bg-blue-950 dark:selection:text-blue-200 overflow-x-hidden relative">
-      {/* Premium Dotted Grid Background */}
-      <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] dark:bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none opacity-80" />
+    <div className="min-h-screen bg-[#F7F5F0] dark:bg-[#111110] text-zinc-900 dark:text-[#F4F1EA] font-sans selection:bg-emerald-200/70 selection:text-emerald-950 dark:selection:bg-emerald-800/60 dark:selection:text-emerald-50 overflow-x-hidden relative transition-colors duration-300">
+      {/* Fine Architectural Grid */}
+      <div className="fixed inset-0 studio-grid-bg pointer-events-none opacity-80" />
 
-      {/* Decorative Glow Elements */}
+      {/* Subtle Warm Top Wash */}
       <div className="fixed inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute top-[-10%] left-[-10%] w-[45vw] h-[45vw] bg-blue-500/8 dark:bg-blue-500/4 rounded-full blur-[120px]" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[45vw] h-[45vw] bg-indigo-500/8 dark:bg-indigo-500/4 rounded-full blur-[120px]" />
+        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-emerald-500/[0.045] dark:bg-emerald-500/[0.04] rounded-full blur-[120px]" />
+        <div className="absolute top-[30%] -right-32 w-[480px] h-[480px] bg-amber-500/[0.045] dark:bg-amber-500/[0.025] rounded-full blur-[120px]" />
       </div>
 
       {/* Navbar */}
       <Navbar />
 
       <main className="relative z-10">
-        {/* Hero Section */}
         <HeroSection />
-        
-        {/* Features Row */}
+
         <Suspense fallback={null}>
           <FeatureSection />
-          
-          {/* Tools Grid Section */}
           <ToolsGrid />
-          
-          {/* Trust Banner */}
           <TrustBanner />
         </Suspense>
       </main>
 
-      {/* Footer */}
       <Suspense fallback={null}>
         <Footer />
       </Suspense>

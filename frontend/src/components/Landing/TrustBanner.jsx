@@ -1,45 +1,49 @@
 import React from "react";
-import { Globe, Star } from "lucide-react";
+import { ShieldCheck, Cpu, DatabaseZap } from "lucide-react";
 
 const TrustBanner = () => {
   return (
-    <section id="privacy" className="max-w-5xl mx-auto px-6 pb-24 relative z-10">
-      <div className="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/40 backdrop-blur-md shadow-xl border border-slate-200/85 dark:border-slate-800/80 p-8 md:p-12">
-        {/* Subtle decorative glows */}
-        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 dark:bg-indigo-500/5 rounded-full blur-[80px] -z-10" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-blue-500/10 dark:bg-blue-500/5 rounded-full blur-[80px] -z-10" />
-
-        <div className="relative flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="text-center md:text-left">
-            <div className="flex items-center justify-center md:justify-start gap-2 mb-3">
-              <Globe className="w-5 h-5 text-emerald-500" />
-              <span className="text-emerald-600 dark:text-emerald-450 text-sm font-bold tracking-wide uppercase">
-                Privacy-First Processing
+    <section id="privacy" className="max-w-7xl mx-auto px-6 pb-24 relative z-10">
+      <div className="relative overflow-hidden rounded-2xl bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] p-8 md:p-12 shadow-[0_8px_30px_rgba(24,24,27,0.04)]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-7 text-left">
+            <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/60">
+              <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.12em] font-semibold text-emerald-800 dark:text-emerald-300">
+                03 / Privacy Architecture
               </span>
             </div>
-            <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2 tracking-tight">
-              Your privacy is our priority
+
+            <h3 className="font-display text-3xl md:text-4xl font-semibold text-zinc-900 dark:text-[#F4F1EA] mb-3 tracking-tight">
+              Your documents stay yours.
             </h3>
-            <p className="text-slate-600 dark:text-slate-450 font-medium">
-              Open source, auditable, and designed to avoid persistent storage
-              of your files.
+            <p className="text-stone-600 dark:text-stone-400 text-sm sm:text-base leading-relaxed max-w-2xl">
+              Open source, auditable, and engineered so files are processed
+              client-side where possible or strictly in transient server memory—never
+              written to disk, databases, or third-party APIs.
             </p>
           </div>
-          
-          {/* Star Rating Badge */}
-          <div className="flex items-center gap-2 bg-white dark:bg-slate-950/60 px-6 py-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm shrink-0">
-            <div className="flex gap-0.5">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <Star
-                  key={star}
-                  className="w-4.5 h-4.5 fill-amber-400 text-amber-400"
-                />
-              ))}
+
+          {/* Editorial Spec Stamp Panel */}
+          <div className="lg:col-span-5 grid grid-cols-2 gap-3">
+            <div className="p-4 rounded-xl bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27]">
+              <Cpu className="w-5 h-5 text-emerald-700 dark:text-emerald-400 mb-2" />
+              <div className="font-mono text-xs font-semibold text-zinc-900 dark:text-[#F4F1EA]">
+                In-Memory Only
+              </div>
+              <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                Zero disk persistence
+              </p>
             </div>
-            <span className="text-slate-900 dark:text-slate-100 font-black ml-2 text-lg">
-              4.9
-            </span>
-            <span className="text-slate-400 dark:text-slate-500 font-bold">/5</span>
+            <div className="p-4 rounded-xl bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27]">
+              <DatabaseZap className="w-5 h-5 text-amber-600 dark:text-amber-400 mb-2" />
+              <div className="font-mono text-xs font-semibold text-zinc-900 dark:text-[#F4F1EA]">
+                No External APIs
+              </div>
+              <p className="text-xs text-stone-500 dark:text-stone-400 mt-1">
+                100% local execution
+              </p>
+            </div>
           </div>
         </div>
       </div>

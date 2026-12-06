@@ -212,14 +212,14 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
   const extraFields = ({ file }) => {
     if (!file) return null;
     return (
-      <div className="w-full space-y-6 mb-8 text-left bg-slate-50 dark:bg-slate-900/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-800/80 shadow-sm animate-in fade-in slide-in-from-top-4 duration-500">
+      <div className="w-full space-y-6 mb-8 text-left bg-[#F7F5F0] dark:bg-[#141312] p-5 sm:p-6 rounded-2xl border border-[#E4DFD6] dark:border-[#2C2A27]">
         {/* Quality Slider */}
         <div className="space-y-3">
           <div className="flex justify-between items-center">
-            <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+            <label className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider">
               Quality / DPI
             </label>
-            <span className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs px-2.5 py-1 rounded-lg font-bold shadow-xs">
+            <span className="bg-emerald-700 dark:bg-emerald-600 text-white font-mono text-xs px-2.5 py-1 rounded-md font-semibold">
               {scale.toFixed(1)}x
             </span>
           </div>
@@ -230,23 +230,23 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
             step="0.5"
             value={scale}
             onChange={(e) => setScale(parseFloat(e.target.value))}
-            className="w-full h-2 bg-slate-200 dark:bg-slate-850 rounded-lg appearance-none cursor-pointer accent-blue-600 dark:accent-blue-500 transition-all"
+            className="w-full h-2 bg-[#E4DFD6] dark:bg-[#2C2A27] rounded-lg appearance-none cursor-pointer accent-emerald-700 dark:accent-emerald-500 transition-all"
           />
-          <div className="flex justify-between text-[10px] text-slate-400 dark:text-slate-500 font-bold uppercase tracking-wider">
+          <div className="flex justify-between font-mono text-[10px] text-stone-400 dark:text-stone-500 font-semibold uppercase tracking-wider">
             <span>Standard (1x)</span>
             <span>High (3x)</span>
             <span>Ultra (5x)</span>
           </div>
         </div>
-        
-        <div className="space-y-3">
-          <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+
+        <div className="space-y-2.5">
+          <label className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider block">
             Document Language
           </label>
           <select
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
-            className="w-full p-2.5 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-sm text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/15 focus:border-blue-500 transition-all font-medium cursor-pointer"
+            className="w-full p-2.5 bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-xl text-sm text-zinc-900 dark:text-[#F4F1EA] focus:outline-none focus:ring-2 focus:ring-emerald-600/15 focus:border-emerald-600 transition-all font-medium cursor-pointer"
           >
             <option value="eng">🇬🇧 English (Default)</option>
             <option value="hin">🇮🇳 Hindi (हिन्दी)</option>
@@ -258,7 +258,7 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
 
         {/* Page Selection */}
         <div className="space-y-4">
-          <label className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block">
+          <label className="font-mono text-[11px] font-semibold text-stone-500 dark:text-stone-400 uppercase tracking-wider block">
             Page Selection {numPages > 0 && `(Total: ${numPages})`}
           </label>
           <div className="grid grid-cols-3 gap-3">
@@ -269,8 +269,8 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
                 onClick={() => setPageMode(mode)}
                 className={`py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer border ${
                   pageMode === mode
-                    ? "bg-blue-600 border-blue-600 dark:bg-blue-500 dark:border-blue-500 text-white shadow-[0_4px_12px_rgba(37,99,235,0.2)] scale-[1.01]"
-                    : "bg-white dark:bg-slate-950 text-slate-650 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-500 dark:hover:text-blue-450"
+                    ? "bg-emerald-700 border-emerald-700 dark:bg-emerald-600 dark:border-emerald-600 text-white shadow-xs"
+                    : "bg-[#FCFBF8] dark:bg-[#191816] text-stone-600 dark:text-stone-400 border-[#E4DFD6] dark:border-[#2C2A27] hover:border-emerald-600/60 hover:text-emerald-700 dark:hover:text-emerald-400"
                 }`}
               >
                 {mode.charAt(0).toUpperCase() + mode.slice(1)}
@@ -279,9 +279,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
           </div>
 
           {pageMode === "single" && (
-            <div className="animate-in zoom-in-95 duration-200">
+            <div>
               <div className="flex items-center space-x-3">
-                <span className="text-sm text-slate-500 dark:text-slate-400 font-medium">
+                <span className="text-sm text-stone-600 dark:text-stone-400 font-medium">
                   Page:
                 </span>
                 <input
@@ -290,9 +290,9 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
                   max={numPages}
                   value={singlePage}
                   onChange={(e) => setSinglePage(e.target.value)}
-                  className="w-24 p-2.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/15 focus:border-blue-500 transition-colors bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-bold text-center"
+                  className="w-24 p-2.5 border border-[#E4DFD6] dark:border-[#2C2A27] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/15 focus:border-emerald-600 transition-colors bg-[#FCFBF8] dark:bg-[#191816] text-zinc-900 dark:text-[#F4F1EA] font-semibold text-center"
                 />
-                <span className="text-xs text-slate-400 dark:text-slate-500 font-bold">
+                <span className="font-mono text-xs text-stone-500 dark:text-stone-400 font-semibold">
                   of {numPages}
                 </span>
               </div>
@@ -300,15 +300,15 @@ pdfjsLib.GlobalWorkerOptions.workerSrc = pdfWorker.default;
           )}
 
           {pageMode === "range" && (
-            <div className="animate-in zoom-in-95 duration-200">
+            <div>
               <input
                 type="text"
                 placeholder="e.g. 1-3, 5"
                 value={pageRange}
                 onChange={(e) => setPageRange(e.target.value)}
-                className="w-full p-2.5 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/15 focus:border-blue-500 transition-colors bg-white dark:bg-slate-950 placeholder:text-slate-400 dark:placeholder:text-slate-600 text-slate-800 dark:text-slate-100 font-medium"
+                className="w-full p-2.5 border border-[#E4DFD6] dark:border-[#2C2A27] rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-600/15 focus:border-emerald-600 transition-colors bg-[#FCFBF8] dark:bg-[#191816] placeholder:text-stone-400 dark:placeholder:text-stone-500 text-zinc-900 dark:text-[#F4F1EA] font-medium"
               />
-              <p className="mt-2 text-xs text-slate-400 dark:text-slate-550">
+              <p className="mt-2 text-xs text-stone-500 dark:text-stone-400">
                 Enter page numbers or ranges (e.g., 1-5, 8, 10-12)
               </p>
             </div>

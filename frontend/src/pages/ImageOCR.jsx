@@ -149,46 +149,46 @@ function ImageOCR() {
 
   const extraContent = ({ file, loading, setStatusMessage, setStatusType }) => (
     <div className="w-full text-left mt-8">
-      <div className="mb-6 rounded-3xl border border-gray-100 bg-white p-6 shadow-sm">
-        <div className="mb-3 flex items-center gap-3 text-sm font-semibold text-gray-700">
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-            <FileText className="h-5 w-5" />
+      <div className="mb-6 rounded-2xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F7F5F0] dark:bg-[#141312] p-5">
+        <div className="mb-2.5 flex items-center gap-3 text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA]">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400">
+            <FileText className="h-4.5 w-4.5" />
           </span>
           <span>Browser-based OCR — your image never leaves your device.</span>
         </div>
-        <p className="text-sm text-gray-500">
-          Upload a PNG or JPG, then extract editable text on the client. This is a privacy-focused workflow with no server-side OCR.
+        <p className="text-xs sm:text-sm text-stone-600 dark:text-stone-400">
+          Upload a PNG or JPG, then extract editable text directly on the client. No server-side OCR.
         </p>
       </div>
 
-      <div className="mb-4 text-sm text-gray-600">
+      <div className="mb-3 text-sm text-stone-600 dark:text-stone-400">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <span className="font-semibold text-gray-800">Extracted Text</span>
+          <span className="font-mono text-xs uppercase tracking-wider font-semibold text-stone-600 dark:text-stone-400">Extracted Text</span>
           {loading && (
-            <span className="text-blue-600">{ocrStatus || "Processing..."}</span>
+            <span className="font-mono text-xs text-emerald-700 dark:text-emerald-400">{ocrStatus || "Processing..."}</span>
           )}
         </div>
       </div>
 
-      <div className="mb-4 rounded-3xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="mb-4 rounded-2xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F7F5F0] dark:bg-[#141312] p-3">
         <textarea
           value={extractedText}
           onChange={(event) => setExtractedText(event.target.value)}
           placeholder="OCR output will appear here after processing..."
           disabled={loading}
-          className="min-h-[240px] w-full resize-none rounded-3xl border border-gray-200 bg-white p-4 text-sm text-gray-700 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100 disabled:bg-gray-50 disabled:text-gray-400"
+          className="min-h-[240px] w-full resize-none rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#FCFBF8] dark:bg-[#191816] p-4 text-sm text-zinc-900 dark:text-[#F4F1EA] outline-none transition focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15 disabled:opacity-60"
         />
       </div>
 
       {(loading || ocrProgress > 0) && (
         <div className="mb-6">
-          <div className="mb-2 flex items-center justify-between text-sm text-gray-600">
+          <div className="mb-2 flex items-center justify-between font-mono text-xs text-stone-600 dark:text-stone-400">
             <span>OCR Progress</span>
             <span>{Math.round(ocrProgress * 100)}%</span>
           </div>
-          <div className="h-2 overflow-hidden rounded-full bg-slate-200">
+          <div className="h-2 overflow-hidden rounded-full bg-[#E4DFD6] dark:bg-[#2C2A27]">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#4361ee] to-[#3b82f6] transition-all duration-300"
+              className="h-full rounded-full bg-emerald-700 dark:bg-emerald-500 transition-all duration-300"
               style={{ width: `${Math.round(ocrProgress * 100)}%` }}
             />
           </div>
@@ -200,7 +200,7 @@ function ImageOCR() {
           type="button"
           onClick={() => handleCopyText(setStatusMessage, setStatusType)}
           disabled={!extractedText || loading}
-          className="inline-flex items-center justify-center rounded-2xl bg-linear-to-r from-[#4361ee] to-[#3b82f6] px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-[0_10px_25px_rgba(67,97,238,0.2)] disabled:cursor-not-allowed disabled:bg-none disabled:bg-slate-300 disabled:text-slate-700"
+          className="inline-flex items-center justify-center rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 px-5 py-3 text-sm font-semibold text-white transition cursor-pointer disabled:cursor-not-allowed disabled:bg-[#E7E2D8] dark:disabled:bg-[#262421] disabled:text-stone-400 dark:disabled:text-stone-500"
         >
           Copy Text
         </button>
@@ -208,7 +208,7 @@ function ImageOCR() {
           type="button"
           onClick={() => handleDownloadText(file)}
           disabled={!extractedText}
-          className="inline-flex items-center justify-center rounded-2xl border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-50 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-50 disabled:text-slate-500"
+          className="inline-flex items-center justify-center rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#FCFBF8] dark:bg-[#191816] px-5 py-3 text-sm font-semibold text-zinc-800 dark:text-stone-200 transition hover:bg-[#F2EFE8] dark:hover:bg-[#22201D] cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
         >
           Download TXT
         </button>

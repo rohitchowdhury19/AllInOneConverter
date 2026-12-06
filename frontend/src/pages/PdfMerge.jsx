@@ -68,26 +68,32 @@ export default function MergePdf() {
     if (ttl) setTimeout(() => setStatusMsg(""), ttl);
   }, []);
 
-  const addFiles = useCallback((incoming) => {
-    const pdfs = Array.from(incoming).filter(
-      (f) => f.type === "application/pdf",
-    );
-    if (!pdfs.length) {
-      showStatus("Only PDF files are accepted.", "error");
-      return;
-    }
-    setStatusMsg("");
-    setRawFiles((prev) => {
-      const names = new Set(prev.map((f) => f.name));
-      return [...prev, ...pdfs.filter((f) => !names.has(f.name))];
-    });
-  }, [showStatus]);
+  const addFiles = useCallback(
+    (incoming) => {
+      const pdfs = Array.from(incoming).filter(
+        (f) => f.type === "application/pdf",
+      );
+      if (!pdfs.length) {
+        showStatus("Only PDF files are accepted.", "error");
+        return;
+      }
+      setStatusMsg("");
+      setRawFiles((prev) => {
+        const names = new Set(prev.map((f) => f.name));
+        return [...prev, ...pdfs.filter((f) => !names.has(f.name))];
+      });
+    },
+    [showStatus],
+  );
 
-  const onDrop = useCallback((e) => {
-    e.preventDefault();
-    setIsDragging(false);
-    addFiles(e.dataTransfer.files);
-  }, [addFiles]);
+  const onDrop = useCallback(
+    (e) => {
+      e.preventDefault();
+      setIsDragging(false);
+      addFiles(e.dataTransfer.files);
+    },
+    [addFiles],
+  );
   const onDragOver = (e) => {
     e.preventDefault();
     setIsDragging(true);
@@ -236,42 +242,46 @@ export default function MergePdf() {
   };
 
   const FILE_COLORS = [
-    "bg-violet-50 text-violet-700 border-violet-200 dark:bg-violet-950/20 dark:text-violet-400 dark:border-violet-900/30",
-    "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/20 dark:text-sky-400 dark:border-sky-900/30",
-    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/20 dark:text-emerald-400 dark:border-emerald-900/30",
-    "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/20 dark:text-amber-400 dark:border-amber-900/30",
-    "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/20 dark:text-rose-400 dark:border-rose-900/30",
-    "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-200 dark:bg-fuchsia-950/20 dark:text-fuchsia-400 dark:border-fuchsia-900/30",
-    "bg-teal-50 text-teal-700 border-teal-200 dark:bg-teal-950/20 dark:text-teal-400 dark:border-teal-900/30",
-    "bg-orange-50 text-orange-700 border-orange-200 dark:bg-orange-950/20 dark:text-orange-400 dark:border-orange-900/30",
+    "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/25 dark:text-emerald-300 dark:border-emerald-800/50",
+    "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/25 dark:text-amber-300 dark:border-amber-800/50",
+    "bg-stone-100 text-stone-800 border-stone-300 dark:bg-stone-800/40 dark:text-stone-300 dark:border-stone-700",
+    "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/25 dark:text-teal-300 dark:border-teal-800/50",
+    "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/25 dark:text-rose-300 dark:border-rose-800/50",
+    "bg-orange-50 text-orange-800 border-orange-200 dark:bg-orange-950/25 dark:text-orange-300 dark:border-orange-800/50",
   ];
   const fileColor = (fi) => FILE_COLORS[fi % FILE_COLORS.length];
 
   return (
-    <div className="w-full max-w-[760px] mx-auto p-10 text-center flex flex-col justify-center items-center bg-linear-to-br from-[#f8fafc] to-white dark:from-slate-900 dark:to-slate-900 border border-slate-200/50 dark:border-slate-800/50 rounded-3xl shadow-[0_10px_40px_rgba(0,0,0,0.04)] overflow-hidden animate-in fade-in zoom-in-95 duration-350">
+    <div className="w-full max-w-[780px] mx-auto p-6 sm:p-10 text-center flex flex-col justify-center items-center bg-[#FCFBF8] dark:bg-[#191816] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-2xl shadow-[0_12px_36px_rgba(24,24,27,0.05)] overflow-hidden">
       <style>{`
         .thumb-card { transition: box-shadow .15s, transform .15s, opacity .15s; }
-        .thumb-card:hover { box-shadow: 0 8px 24px rgba(37,99,235,.15); transform: translateY(-2px); }
+        .thumb-card:hover { box-shadow: 0 8px 24px rgba(4,120,87,.12); transform: translateY(-2px); }
         .thumb-card.dragging { opacity: .35; transform: scale(.96); }
-        .thumb-card.drag-over { box-shadow: 0 0 0 3px #2563eb; }
+        .thumb-card.drag-over { box-shadow: 0 0 0 2px #047857; }
         .grip { cursor: grab; } .grip:active { cursor: grabbing; }
         .page-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; }
         @keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-        .fade-in { animation: fadeIn .35s ease both; }
-        .spinner { width:20px;height:20px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite; }
+        .fade-in { animation: fadeIn .3s ease both; }
+        .spinner { width:18px;height:18px;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite; }
         @keyframes spin { to{transform:rotate(360deg)} }
       `}</style>
 
       <div className="merge-root w-full">
         <div className="mb-8">
-          <h1 className="mb-3 text-[#0f172a] dark:text-slate-100 text-3xl sm:text-4xl font-black tracking-tight leading-none bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F2EFE8] dark:bg-[#22201D] border border-[#E4DFD6] dark:border-[#2C2A27] mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] font-semibold text-stone-600 dark:text-stone-400">
+              Studio Workspace
+            </span>
+          </div>
+          <h1 className="font-display mb-2.5 text-zinc-900 dark:text-[#F4F1EA] text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">
             Merge PDFs
           </h1>
-          <p className="text-slate-500 dark:text-slate-400 text-sm max-w-sm mx-auto font-medium leading-relaxed">
+          <p className="text-stone-600 dark:text-stone-400 text-sm max-w-md mx-auto leading-relaxed">
             {stage === STAGE.SELECT &&
               "Upload PDFs, then arrange pages exactly how you want them."}
             {stage === STAGE.ARRANGE &&
-              `${pages.length} pages loaded - drag or use arrows to reorder, then merge.`}
+              `${pages.length} pages loaded — drag or use arrows to reorder, then merge.`}
             {stage === STAGE.DONE && "Your merged PDF is ready!"}
           </p>
         </div>
@@ -279,10 +289,10 @@ export default function MergePdf() {
         {stage === STAGE.SELECT && (
           <div className="fade-in w-full">
             <div
-              className={`w-full border-2 border-dashed rounded-3xl p-8 mb-6 cursor-pointer transition-all duration-300 flex flex-col items-center justify-center select-none ${
+              className={`w-full border-2 border-dashed rounded-2xl p-7 mb-6 cursor-pointer transition-all duration-200 flex flex-col items-center justify-center select-none ${
                 isDragging
-                  ? "border-blue-500 bg-blue-50/50 dark:bg-blue-950/20 scale-[1.02] shadow-[0_4px_20px_rgba(37,99,235,0.15)] animate-pulse"
-                  : "border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-900/40 hover:border-blue-500 dark:hover:border-blue-400 hover:-translate-y-1 hover:shadow-[0_12px_24px_-10px_rgba(37,99,235,0.15)] hover:bg-slate-50 dark:hover:bg-slate-800/60 active:translate-y-0 active:scale-[0.99] active:shadow-sm"
+                  ? "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/20 scale-[1.01]"
+                  : "border-[#D6CFC3] dark:border-[#34312D] bg-[#F7F5F0]/75 dark:bg-[#141312] hover:border-emerald-600/70 dark:hover:border-emerald-500/70 hover:bg-[#F2EFE8]/80 dark:hover:bg-[#1D1B18]"
               }`}
               onDrop={onDrop}
               onDragOver={onDragOver}
@@ -300,10 +310,10 @@ export default function MergePdf() {
                   e.target.value = "";
                 }}
               />
-              <div className="w-20 h-20 rounded-2xl bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6 shadow-sm group-hover:scale-110 transition-transform">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center mb-5 shadow-2xs">
                 <svg
-                  width="40"
-                  height="40"
+                  width="32"
+                  height="32"
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
@@ -323,27 +333,27 @@ export default function MergePdf() {
                   <line x1="9" y1="15" x2="15" y2="15" strokeLinecap="round" />
                 </svg>
               </div>
-              <span className="text-xl text-slate-800 dark:text-slate-100 font-bold mb-2">
+              <span className="font-display text-lg sm:text-xl text-zinc-900 dark:text-[#F4F1EA] font-semibold mb-1.5">
                 {isDragging
                   ? "Drop your PDFs here"
                   : rawFiles.length
                     ? "+ Add more PDFs"
                     : "Choose PDF files or drag & drop"}
               </span>
-              <span className="text-sm text-slate-450 dark:text-slate-500 font-medium">
-                PDF only - multiple files supported
+              <span className="text-xs sm:text-sm text-stone-500 dark:text-stone-400">
+                PDF only — multiple files supported
               </span>
             </div>
 
             {rawFiles.length > 0 && (
-              <div className="mb-6 space-y-3">
-                <div className="flex justify-between items-center text-xs font-bold uppercase tracking-wider text-slate-450 dark:text-slate-500">
+              <div className="mb-6 space-y-2.5">
+                <div className="flex justify-between items-center font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
                   <span>
                     {rawFiles.length} file{rawFiles.length !== 1 ? "s" : ""}
                   </span>
                   <button
                     onClick={() => setRawFiles([])}
-                    className="text-xs text-rose-500 hover:text-rose-700 font-bold transition-colors cursor-pointer"
+                    className="text-xs text-rose-600 hover:text-rose-700 font-semibold transition-colors cursor-pointer"
                   >
                     Clear all
                   </button>
@@ -351,15 +361,15 @@ export default function MergePdf() {
                 {rawFiles.map((f, i) => (
                   <div
                     key={f.name}
-                    className={`flex items-center gap-3 px-4 py-3 rounded-2xl border text-sm shadow-xs ${fileColor(
+                    className={`flex items-center gap-3 px-4 py-3 rounded-xl border text-sm ${fileColor(
                       i,
                     )}`}
                   >
-                    <span className="font-bold font-mono text-xs w-5 text-center">
+                    <span className="font-semibold font-mono text-xs w-5 text-center">
                       {i + 1}
                     </span>
                     <svg
-                      className="w-4.5 h-4.5 shrink-0"
+                      className="w-4 h-4 shrink-0"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
@@ -382,14 +392,14 @@ export default function MergePdf() {
                     >
                       {f.name}
                     </span>
-                    <span className="text-xs opacity-60 shrink-0 font-medium">
+                    <span className="font-mono text-xs opacity-70 shrink-0">
                       {(f.size / 1024).toFixed(0)} KB
                     </span>
                     <button
                       onClick={() =>
                         setRawFiles((prev) => prev.filter((_, j) => j !== i))
                       }
-                      className="opacity-50 hover:opacity-100 transition-opacity text-xs px-1 cursor-pointer font-bold"
+                      className="opacity-60 hover:opacity-100 transition-opacity text-xs px-1 cursor-pointer font-bold"
                     >
                       ✕
                     </button>
@@ -401,7 +411,9 @@ export default function MergePdf() {
             {statusMsg && (
               <p
                 className={`text-sm mb-4 font-semibold ${
-                  statusType === "error" ? "text-red-500" : "text-slate-500"
+                  statusType === "error"
+                    ? "text-rose-600"
+                    : "text-stone-600 dark:text-stone-400"
                 }`}
               >
                 {statusMsg}
@@ -411,10 +423,7 @@ export default function MergePdf() {
             <button
               onClick={loadPages}
               disabled={rawFiles.length < 2 || isLoading}
-              className="w-full py-4 rounded-xl font-bold text-white text-base tracking-wide transition-all
-                bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700
-                disabled:bg-gradient-to-r disabled:from-[#e2e8f0] disabled:to-[#cbd5e1] dark:disabled:from-slate-800 dark:disabled:to-slate-800 disabled:text-[#94a3b8] dark:disabled:text-slate-600 disabled:cursor-not-allowed disabled:shadow-none
-                flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(37,99,235,0.2)] hover:enabled:shadow-[0_6px_16px_rgba(37,99,235,0.3)] active:enabled:translate-y-0 active:enabled:shadow-sm"
+              className="w-full py-3.5 rounded-xl font-semibold text-white text-sm sm:text-base transition-all bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:bg-[#E7E2D8] dark:disabled:bg-[#262421] disabled:text-stone-400 dark:disabled:text-stone-500 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
             >
               {isLoading ? (
                 <>
@@ -422,11 +431,11 @@ export default function MergePdf() {
                   {loadingMsg || "Loading..."}
                 </>
               ) : (
-                <>Load Pages & Arrange &rarr;</>
+                <>Load Pages &amp; Arrange &rarr;</>
               )}
             </button>
             {rawFiles.length === 1 && (
-              <p className="text-center text-xs text-blue-600 dark:text-blue-400 font-bold mt-3 animate-pulse">
+              <p className="text-center font-mono text-xs text-amber-700 dark:text-amber-400 font-medium mt-3">
                 Add at least one more PDF to continue.
               </p>
             )}
@@ -439,7 +448,7 @@ export default function MergePdf() {
               {rawFiles.map((f, i) => (
                 <span
                   key={f.name}
-                  className={`text-xs px-3 py-1 rounded-full border font-bold ${fileColor(
+                  className={`text-xs px-3 py-1 rounded-lg border font-semibold ${fileColor(
                     i,
                   )}`}
                 >
@@ -448,9 +457,9 @@ export default function MergePdf() {
               ))}
             </div>
 
-            <p className="text-xs text-slate-500 dark:text-slate-400 mb-5 flex items-center gap-2 font-medium">
+            <p className="text-xs text-stone-600 dark:text-stone-400 mb-5 flex items-center gap-2 font-medium">
               <svg
-                className="w-4 h-4 text-blue-500 shrink-0"
+                className="w-4 h-4 text-emerald-700 dark:text-emerald-400 shrink-0"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -473,22 +482,19 @@ export default function MergePdf() {
                   onDragOver={handlePageDragOver}
                   onDrop={handlePageDrop}
                   onDragEnd={resetDrag}
-                  className={`thumb-card bg-white dark:bg-slate-950 rounded-2xl border overflow-hidden select-none relative shadow-xs
-                    ${
-                      draggingPageId === pg.id
-                        ? "dragging border-blue-500 ring-2 ring-blue-500/15"
-                        : "border-slate-200 dark:border-slate-850"
-                    }
-                    ${
-                      dragOverId === pg.id && draggingPageId !== pg.id
-                        ? "drag-over"
-                        : ""
-                    }
-                  `}
+                  className={`thumb-card bg-[#FCFBF8] dark:bg-[#141312] rounded-xl border overflow-hidden select-none relative ${
+                    draggingPageId === pg.id
+                      ? "dragging border-emerald-600 ring-2 ring-emerald-600/20"
+                      : "border-[#E4DFD6] dark:border-[#2C2A27]"
+                  } ${
+                    dragOverId === pg.id && draggingPageId !== pg.id
+                      ? "drag-over"
+                      : ""
+                  }`}
                 >
-                  <div className="grip flex items-center justify-center h-7 bg-slate-50 dark:bg-slate-900 border-b border-slate-100 dark:border-slate-850">
+                  <div className="grip flex items-center justify-center h-6 bg-[#F2EFE8] dark:bg-[#1D1B18] border-b border-[#E4DFD6] dark:border-[#2C2A27]">
                     <svg
-                      className="w-4.5 h-4.5 text-slate-400 dark:text-slate-655"
+                      className="w-4 h-4 text-stone-400 dark:text-stone-500"
                       viewBox="0 0 24 24"
                       fill="currentColor"
                     >
@@ -502,7 +508,7 @@ export default function MergePdf() {
                   </div>
 
                   <div
-                    className="relative bg-slate-100 dark:bg-slate-900"
+                    className="relative bg-[#F7F5F0] dark:bg-[#111110]"
                     style={{ paddingBottom: `${pg.aspectRatio * 100}%` }}
                   >
                     <img
@@ -511,21 +517,21 @@ export default function MergePdf() {
                       className="absolute inset-0 w-full h-full object-contain"
                       draggable={false}
                     />
-                    <span className="absolute top-2 left-2 bg-blue-600 text-white text-[10px] font-bold rounded-full w-5.5 h-5.5 flex items-center justify-center shadow-md">
+                    <span className="absolute top-2 left-2 bg-emerald-700 text-white font-mono text-[10px] font-semibold rounded-md w-5 h-5 flex items-center justify-center shadow-sm">
                       {idx + 1}
                     </span>
                     <button
                       onClick={() => removePage(idx)}
-                      className="absolute top-1.5 right-1.5 w-5.5 h-5.5 rounded-full bg-white/90 dark:bg-slate-900/90 hover:bg-rose-500 hover:text-white dark:hover:bg-rose-500 dark:hover:text-white text-slate-500 dark:text-slate-400 text-[10px] flex items-center justify-center shadow-md transition-all cursor-pointer border border-white dark:border-slate-800"
+                      className="absolute top-1.5 right-1.5 w-5 h-5 rounded-md bg-[#FCFBF8]/95 dark:bg-[#191816]/95 hover:bg-rose-600 hover:text-white text-stone-600 dark:text-stone-300 text-[10px] flex items-center justify-center shadow-sm transition-colors cursor-pointer border border-[#E4DFD6] dark:border-[#2C2A27]"
                     >
                       ✕
                     </button>
                   </div>
 
-                  <div className="px-3 py-2 flex items-center justify-between gap-1 border-t border-slate-100 dark:border-slate-850">
+                  <div className="px-2.5 py-2 flex items-center justify-between gap-1 border-t border-[#E4DFD6] dark:border-[#2C2A27]">
                     <div className="min-w-0">
                       <p
-                        className="text-[10px] text-slate-450 dark:text-slate-500 truncate leading-none font-medium"
+                        className="text-[10px] text-stone-500 dark:text-stone-400 truncate leading-none font-medium"
                         title={pg.fileName}
                       >
                         {pg.fileName.length > 14
@@ -533,7 +539,7 @@ export default function MergePdf() {
                           : pg.fileName}
                       </p>
                       <p
-                        className={`text-[10px] font-bold mt-0.5 ${
+                        className={`font-mono text-[10px] font-semibold mt-0.5 ${
                           fileColor(pg.fileIndex).split(" ")[1]
                         }`}
                       >
@@ -544,14 +550,14 @@ export default function MergePdf() {
                       <button
                         onClick={() => movePage(idx, -1)}
                         disabled={idx === 0}
-                        className="w-5 h-4.5 text-[9px] border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-900 disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-5 h-4 text-[9px] border border-[#E4DFD6] dark:border-[#2C2A27] rounded hover:bg-[#F2EFE8] dark:hover:bg-[#22201D] disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
                       >
                         ▲
                       </button>
                       <button
                         onClick={() => movePage(idx, 1)}
                         disabled={idx === pages.length - 1}
-                        className="w-5 h-4.5 text-[9px] border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-900 disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-5 h-4 text-[9px] border border-[#E4DFD6] dark:border-[#2C2A27] rounded hover:bg-[#F2EFE8] dark:hover:bg-[#22201D] disabled:opacity-25 disabled:cursor-not-allowed flex items-center justify-center transition-colors cursor-pointer"
                       >
                         ▼
                       </button>
@@ -563,28 +569,27 @@ export default function MergePdf() {
 
             {statusMsg && (
               <p
-                className={`text-sm mb-4 font-bold ${
-                  statusType === "error" ? "text-red-500" : "text-green-600"
+                className={`text-sm mb-4 font-semibold ${
+                  statusType === "error"
+                    ? "text-rose-600"
+                    : "text-emerald-700 dark:text-emerald-400"
                 }`}
               >
                 {statusMsg}
               </p>
             )}
 
-            <div className="flex gap-4">
+            <div className="flex gap-3">
               <button
                 onClick={reset}
-                className="px-6 py-3.5 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-350 font-bold text-sm hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors cursor-pointer"
+                className="px-5 py-3 rounded-xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#F7F5F0] dark:bg-[#141312] text-stone-700 dark:text-stone-300 font-semibold text-sm hover:bg-[#EFEBE3] dark:hover:bg-[#22201D] transition-colors cursor-pointer"
               >
                 &larr; Start over
               </button>
               <button
                 onClick={handleMerge}
                 disabled={!pages.length || isLoading}
-                className="flex-1 py-3.5 rounded-xl font-bold text-white text-base tracking-wide transition-all
-                  bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700
-                  disabled:bg-gradient-to-r disabled:from-[#e2e8f0] disabled:to-[#cbd5e1] dark:disabled:from-slate-800 dark:disabled:to-slate-800 disabled:text-[#94a3b8] dark:disabled:text-slate-600 disabled:cursor-not-allowed disabled:shadow-none
-                  flex items-center justify-center gap-2 shadow-[0_4px_12px_rgba(37,99,235,0.2)] hover:enabled:shadow-[0_6px_16px_rgba(37,99,235,0.3)] active:enabled:translate-y-0 active:enabled:shadow-sm"
+                className="flex-1 py-3 rounded-xl font-semibold text-white text-sm sm:text-base transition-all bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 disabled:bg-[#E7E2D8] dark:disabled:bg-[#262421] disabled:text-stone-400 dark:disabled:text-stone-500 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
               >
                 {isLoading ? (
                   <>
@@ -600,10 +605,10 @@ export default function MergePdf() {
         )}
 
         {stage === STAGE.DONE && (
-          <div className="fade-in flex flex-col items-center py-12 gap-5 text-center">
-            <div className="w-20 h-20 rounded-full bg-emerald-50 dark:bg-emerald-950/20 flex items-center justify-center mb-2 border border-emerald-100 dark:border-emerald-900/30">
+          <div className="fade-in flex flex-col items-center py-10 gap-4 text-center">
+            <div className="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 flex items-center justify-center mb-1 border border-emerald-200 dark:border-emerald-800/60">
               <svg
-                className="w-10 h-10 text-emerald-500"
+                className="w-8 h-8 text-emerald-700 dark:text-emerald-400"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -612,13 +617,15 @@ export default function MergePdf() {
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <h2 className="text-2xl font-black text-slate-850 dark:text-slate-100">
+            <h2 className="font-display text-2xl font-semibold text-zinc-900 dark:text-[#F4F1EA]">
               merged.pdf downloaded!
             </h2>
-            <p className="text-slate-500 dark:text-slate-450 text-sm font-medium">{statusMsg}</p>
+            <p className="text-stone-600 dark:text-stone-400 text-sm font-medium">
+              {statusMsg}
+            </p>
             <button
               onClick={reset}
-              className="mt-4 px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold transition-all shadow-[0_4px_12px_rgba(37,99,235,0.2)] hover:shadow-[0_6px_16px_rgba(37,99,235,0.3)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+              className="mt-2 px-7 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-sm font-semibold transition-colors cursor-pointer"
             >
               Merge more PDFs
             </button>

@@ -59,19 +59,19 @@ function ImageCompress() {
     if (!file) return null;
 
     return (
-      <div className="w-full max-w-[500px] mb-8 p-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/80 rounded-2xl shadow-sm text-left">
+      <div className="w-full max-w-[520px] mb-8 p-5 sm:p-6 bg-[#F7F5F0] dark:bg-[#141312] border border-[#E4DFD6] dark:border-[#2C2A27] rounded-2xl text-left">
         <div className="flex justify-between items-center mb-4">
-          <label className="text-sm font-bold text-slate-700 dark:text-slate-300 flex items-center gap-2">
-            <Sliders className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+          <label className="text-sm font-semibold text-zinc-900 dark:text-[#F4F1EA] flex items-center gap-2">
+            <Sliders className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
             Compression Quality: {quality}%
           </label>
           <span
-            className={`text-xs font-black px-2.5 py-0.5 rounded-full ${
+            className={`font-mono text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
               quality < 30
-                ? "bg-rose-50 text-rose-650 dark:bg-rose-950/20 dark:text-rose-400"
+                ? "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/30 dark:text-rose-300 dark:border-rose-800/60"
                 : quality < 70
-                  ? "bg-amber-50 text-amber-600 dark:bg-amber-950/20 dark:text-amber-400"
-                  : "bg-emerald-50 text-emerald-600 dark:bg-emerald-950/20 dark:text-emerald-400"
+                  ? "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/30 dark:text-amber-300 dark:border-amber-800/60"
+                  : "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/30 dark:text-emerald-300 dark:border-emerald-800/60"
             }`}
           >
             {quality < 30 ? "Low" : quality < 70 ? "Medium" : "High"}
@@ -84,7 +84,7 @@ function ImageCompress() {
           max="100"
           value={quality}
           onChange={(e) => setQuality(parseInt(e.target.value))}
-          className="w-full h-2 bg-slate-200 dark:bg-slate-850 rounded-lg appearance-none cursor-pointer accent-blue-600 dark:accent-blue-500 mb-6"
+          className="w-full h-2 bg-[#E4DFD6] dark:bg-[#2C2A27] rounded-lg appearance-none cursor-pointer accent-emerald-700 dark:accent-emerald-500 mb-6"
         />
 
         <div className="grid grid-cols-3 gap-3">
@@ -93,10 +93,10 @@ function ImageCompress() {
               key={p.name}
               type="button"
               onClick={() => setQuality(p.quality)}
-              className={`flex flex-col items-center gap-1.5 p-3 rounded-xl text-[10px] font-bold transition-all border cursor-pointer ${
+              className={`flex flex-col items-center gap-1.5 p-3 rounded-xl text-[11px] font-semibold transition-all border cursor-pointer ${
                 quality === p.quality
-                  ? "bg-blue-50/50 border-blue-200 text-blue-600 dark:bg-blue-950/20 dark:border-blue-900/30 dark:text-blue-400"
-                  : "bg-white dark:bg-slate-950 border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:border-blue-500 dark:hover:border-blue-400 hover:text-blue-500 dark:hover:text-blue-450"
+                  ? "bg-emerald-50/70 border-emerald-600 text-emerald-800 dark:bg-emerald-950/30 dark:border-emerald-500 dark:text-emerald-300"
+                  : "bg-[#FCFBF8] dark:bg-[#191816] border-[#E4DFD6] dark:border-[#2C2A27] text-stone-600 dark:text-stone-400 hover:border-emerald-600/60 hover:text-emerald-700 dark:hover:text-emerald-400"
               }`}
             >
               {p.icon}
