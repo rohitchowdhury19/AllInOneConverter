@@ -8,7 +8,7 @@ const Privacy = () => (
   >
     <Section title="Overview">
       <p>
-        AllInOneConverter is built to be privacy-first. This policy explains what
+        ConvertHub is built to be privacy-first. This policy explains what
         information we do and don't collect when you use our tools, and how we
         handle the files you process.
       </p>
@@ -26,7 +26,7 @@ const Privacy = () => (
 
     <Section title="Information we collect">
       <p>
-        We do not require an account to use AllInOneConverter, and we don't ask for
+        We do not require an account to use ConvertHub, and we don't ask for
         personal information to operate the tools. We may collect limited,
         anonymous usage and diagnostic data (such as which tools are used and
         error reports) to keep the service reliable and improve it over time.
@@ -45,7 +45,7 @@ const Privacy = () => (
       <p>
         We may rely on third-party infrastructure (such as hosting and content
         delivery) to serve the site. These providers process requests only as
-        necessary to deliver AllInOneConverter to you and do not receive your files for
+        necessary to deliver ConvertHub to you and do not receive your files for
         storage.
       </p>
     </Section>

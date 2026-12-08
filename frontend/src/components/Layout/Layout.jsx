@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { useLocation, Outlet, useNavigate } from "react-router-dom";
 import Sidebar from "../Sidebar/Sidebar";
 import { Menu, Sun, Moon, Home } from "lucide-react";
+import Logo from "../Logo";
 import { useTheme } from "../../context/theme-context";
 
 const Layout = () => {
@@ -75,8 +76,9 @@ const Layout = () => {
                 >
                   <Menu className="w-5 h-5" />
                 </button>
+                <Logo className="w-7 h-7 shrink-0" />
                 <span className="font-display font-semibold text-base text-zinc-900 dark:text-[#F4F1EA] truncate max-w-[160px] sm:max-w-none">
-                  AllInOneConverter
+                  ConvertHub
                 </span>
               </div>
 

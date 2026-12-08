@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import {
-  FileText,
   Lock,
   Linkedin,
   Mail,
@@ -10,6 +9,7 @@ import {
   Shield,
   Globe,
 } from "lucide-react";
+import Logo from "../Logo";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -21,16 +21,14 @@ const Footer = () => {
           {/* Brand */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3 group w-fit">
-              <div className="w-9 h-9 rounded-xl bg-emerald-700 dark:bg-emerald-600 text-white flex items-center justify-center">
-                <FileText className="w-4.5 h-4.5" />
-              </div>
+              <Logo className="w-9 h-9 shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105" />
               <span className="font-display text-xl font-semibold text-zinc-900 dark:text-[#F4F1EA]">
-                AllInOneConverter
+                ConvertHub
               </span>
             </Link>
 
             <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed max-w-sm">
-              All-in-one studio for PDF, image, and document transformations.
+              Your unified studio for PDF, image, and document transformations.
               Fast, private, local-first, and free to use.
             </p>
 
@@ -168,7 +166,7 @@ const Footer = () => {
             </div>
 
             <div className="flex items-center gap-2 text-xs sm:text-sm text-stone-500 dark:text-stone-400">
-              <span>© {currentYear} AllInOneConverter</span>
+              <span>© {currentYear} ConvertHub</span>
               <span className="hidden sm:inline">•</span>
               <span className="flex items-center gap-1">
                 Made with <Heart className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />

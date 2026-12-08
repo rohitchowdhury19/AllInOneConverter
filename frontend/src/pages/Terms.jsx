@@ -8,7 +8,7 @@ const Terms = () => (
   >
     <Section title="Acceptance of terms">
       <p>
-        By accessing or using AllInOneConverter, you agree to these Terms of Service. If
+        By accessing or using ConvertHub, you agree to these Terms of Service. If
         you do not agree with any part of these terms, please discontinue use of
         the service.
       </p>
@@ -16,14 +16,14 @@ const Terms = () => (
 
     <Section title="Use of the service">
       <p>
-        AllInOneConverter provides free, browser-based tools for converting and editing
+        ConvertHub provides free, browser-based tools for converting and editing
         PDF and image files. The service is provided for your personal and
         business use, subject to the acceptable use rules below.
       </p>
     </Section>
 
     <Section title="Acceptable use">
-      <p>You agree not to use AllInOneConverter to:</p>
+      <p>You agree not to use ConvertHub to:</p>
       <ul className="list-disc pl-6 space-y-1">
         <li>Process content that is unlawful, infringing, or that you do not have the right to use.</li>
         <li>Attempt to disrupt, overload, or reverse engineer the service.</li>
@@ -33,8 +33,8 @@ const Terms = () => (
 
     <Section title="Intellectual property">
       <p>
-        You retain all rights to the files you process. AllInOneConverter claims no
-        ownership over your content. The AllInOneConverter name, branding, and software
+        You retain all rights to the files you process. ConvertHub claims no
+        ownership over your content. The ConvertHub name, branding, and software
         remain the property of their respective owners and contributors.
       </p>
     </Section>
@@ -50,7 +50,7 @@ const Terms = () => (
 
     <Section title="Limitation of liability">
       <p>
-        To the fullest extent permitted by law, AllInOneConverter and its contributors
+        To the fullest extent permitted by law, ConvertHub and its contributors
         shall not be liable for any indirect, incidental, or consequential
         damages arising from your use of, or inability to use, the service.
       </p>

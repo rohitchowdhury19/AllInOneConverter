@@ -1,4 +1,4 @@
-# Contributing to AllInOneConverter
+# Contributing to ConvertHub
 
 Thank you for considering a contribution! This project is focused on **local file manipulation** via a small Flask + React stack.
 

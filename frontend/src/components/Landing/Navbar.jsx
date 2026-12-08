@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
-  FileText,
   Menu,
   X,
   Sun,
   Moon,
   ArrowUpRight,
 } from "lucide-react";
+import Logo from "../Logo";
 import { useTheme } from "../../context/theme-context";
 
 const Navbar = () => {
@@ -34,13 +34,11 @@ const Navbar = () => {
       <div className="h-[68px] px-5 sm:px-6 flex items-center justify-between rounded-2xl border border-[#E4DFD6] dark:border-[#2C2A27] bg-[#FCFBF8]/88 dark:bg-[#191816]/88 backdrop-blur-xl shadow-[0_8px_30px_rgba(24,24,27,0.06)] dark:shadow-[0_8px_30px_rgba(0,0,0,0.35)]">
         {/* Brand */}
         <Link to="/" className="group flex items-center gap-3">
-          <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-emerald-700 dark:bg-emerald-600 text-white shadow-xs group-hover:bg-emerald-800 dark:group-hover:bg-emerald-500 transition-colors">
-            <FileText className="w-4.5 h-4.5" />
-          </div>
+          <Logo className="w-9 h-9 shrink-0 shadow-xs transition-transform duration-200 group-hover:scale-105" />
 
           <div className="leading-tight">
             <span className="font-display font-semibold text-lg tracking-tight text-zinc-900 dark:text-[#F4F1EA] block">
-              AllInOneConverter
+              ConvertHub
             </span>
             <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400 block">
               Editorial File Studio

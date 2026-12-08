@@ -16,7 +16,7 @@ const Cookies = () => (
 
     <Section title="How we use them">
       <p>
-        AllInOneConverter uses cookies and browser storage sparingly and only for
+        ConvertHub uses cookies and browser storage sparingly and only for
         functional purposes — such as remembering interface preferences and
         keeping the tools working smoothly. We do not use cookies to build
         advertising profiles or to sell your data.

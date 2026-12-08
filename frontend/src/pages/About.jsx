@@ -27,12 +27,12 @@ const highlights = [
 const About = () => (
   <PageLayout
     title="About Us"
-    subtitle="AllInOneConverter is a free, privacy-focused suite of PDF and image tools designed to run locally and cleanly."
+    subtitle="ConvertHub is a free, privacy-focused suite of PDF and image tools designed to run locally and cleanly."
   >
     <Section title="Our mission">
       <p>
         We believe everyday file conversions shouldn't require an account, a
-        subscription, or handing your documents to a third party. AllInOneConverter
+        subscription, or handing your documents to a third party. ConvertHub
         brings a growing collection of PDF and image utilities together in one
         place — fast, free, and built to respect your privacy.
       </p>
@@ -47,7 +47,7 @@ const About = () => (
       </p>
     </Section>
 
-    <Section title="Why people choose AllInOneConverter">
+    <Section title="Why people choose ConvertHub">
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 not-prose">
         {highlights.map((item) => (
           <div

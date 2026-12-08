@@ -1,4 +1,8 @@
-## AllInoneConverter & Image Tools
+<p align="center">
+  <img src="logo.png" alt="ConvertHub Logo" width="84" />
+</p>
+
+## ConvertHub — PDF, Image & Document Tools
 
 
 ---
@@ -64,7 +68,7 @@ If you contribute to this repository, you must respect all the rules above.
 ## Project Structure
 
 ```
-AllInOneConverter/
+ConvertHub/
 ├── backend/
 │   ├── main.py
 │   ├── requirements.txt
@@ -261,8 +265,8 @@ AllInOneConverter/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/username/AllInOneConverter.git
-cd AllInOneConverter
+git clone https://github.com/username/ConvertHub.git
+cd ConvertHub
 ```
 
 ### 2. Backend setup

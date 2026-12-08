@@ -8,7 +8,7 @@ const Gdpr = () => (
   >
     <Section title="Our commitment">
       <p>
-        AllInOneConverter is designed around data minimization, a core principle of the
+        ConvertHub is designed around data minimization, a core principle of the
         EU General Data Protection Regulation (GDPR). We aim to collect as little
         data as possible and to process your files without retaining them.
       </p>

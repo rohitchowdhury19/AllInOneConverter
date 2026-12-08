@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none">
+  <defs>
+    <linearGradient id="ch-bg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#065F46" />
+    </linearGradient>
+    <linearGradient id="ch-amber" x1="23" y1="25" x2="50" y2="39" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio Rounded Badge -->
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#ch-bg)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" />
+
+  <!-- Bold Geometric "C" Frame -->
+  <path
+    d="M39.5 19.8C36.8 17.4 33.2 16 29.3 16C20.85 16 14 23.16 14 32C14 40.84 20.85 48 29.3 48C33.2 48 36.8 46.6 39.5 44.2"
+    stroke="#FCFBF8"
+    stroke-width="5.8"
+    stroke-linecap="round"
+  />
+
+  <!-- Hub Core & Conversion Arrow -->
+  <circle cx="29" cy="32" r="4.6" fill="url(#ch-amber)" />
+  <path
+    d="M31.5 32H49.5M49.5 32L43.5 26M49.5 32L43.5 38"
+    stroke="url(#ch-amber)"
+    stroke-width="4.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+</svg>

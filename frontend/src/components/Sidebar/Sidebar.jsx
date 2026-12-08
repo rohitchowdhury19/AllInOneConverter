@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { FileText, X, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import { X, ChevronLeft, ChevronRight, Search } from "lucide-react";
+import Logo from "../Logo";
 import tools from "../../data/toolsData";
 
 const Sidebar = ({ activeTab, isMobileMenuOpen, isMobile, onClose }) => {
@@ -83,23 +84,33 @@ const Sidebar = ({ activeTab, isMobileMenuOpen, isMobile, onClose }) => {
       >
         {/* Header */}
         <div className="px-4 py-4 border-b border-[#E4DFD6] dark:border-[#2C2A27]">
-          <div className="flex items-center justify-between">
-            {(!isCollapsed || isMobile) && (
+          <div
+            className={`flex items-center ${
+              isCollapsed && !isMobile ? "flex-col gap-2" : "justify-between"
+            }`}
+          >
+            {(!isCollapsed || isMobile) ? (
               <Link
                 to="/"
                 className="flex items-center gap-2.5 hover:opacity-85 transition-opacity"
               >
-                <div className="w-8 h-8 rounded-lg bg-emerald-700 dark:bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                  <FileText className="w-4 h-4" />
-                </div>
+                <Logo className="w-8 h-8 shrink-0" />
                 <div className="leading-tight">
                   <span className="font-display text-base font-semibold tracking-tight text-zinc-900 dark:text-[#F4F1EA] block">
-                    AllInOneConverter
+                    ConvertHub
                   </span>
                   <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-stone-500 dark:text-stone-400 block">
                     Studio Index
                   </span>
                 </div>
+              </Link>
+            ) : (
+              <Link
+                to="/"
+                className="mx-auto block hover:opacity-85 transition-opacity"
+                title="ConvertHub"
+              >
+                <Logo className="w-8 h-8" />
               </Link>
             )}
             <button
